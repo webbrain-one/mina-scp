@@ -1,9 +1,13 @@
 def scp_transfer(direction, from, to, options = {})
-  remote_prefix = "#{domain!}:"
-  remote_prefix = "#{user}@#{remote_prefix}" if user?
+  domain = fetch(:domain)
+  remote_prefix = "#{domain}:"
+  user = fetch(:user)
+  remote_prefix = "#{user}@#{remote_prefix}" if user
   command = "scp"
-  command << " -i #{identity_file}" if identity_file?
-  command << " -P #{port}" if port?
+  identity_file = fetch(:identity_file)
+  command << " -i #{identity_file}" if identity_file
+  port = fetch(:port)
+  command << " -P #{port}" if port
   command << " -r" if options[:recursively]
   case direction
   when :up   then to   = remote_prefix + to
